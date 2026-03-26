@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapx — Access Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        @property --border-angle {
+            syntax: '<angle>';
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        :root {
+            --void-black: #050505;
+            --void-surface: #0A0A0F;
+            --void-raised: #12121A;
+            --void-border: #1A1A25;
+            --thunder-gold: #FFD700;
+            --thunder-bright: #FFE033;
+            --thunder-dim: #B8960A;
+            --glow-gold: rgba(255, 215, 0, 0.15);
+            --glow-gold-strong: rgba(255, 215, 0, 0.35);
+            --glow-gold-intense: rgba(255, 215, 0, 0.6);
+            --lightning-white: #F5F5F0;
+            --lightning-silver: #A0A0B0;
+            --lightning-muted: #606070;
+            --color-danger: #EF4444;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            background: var(--void-black);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Deep void radial background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,215,0,0.04) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(123,47,190,0.04) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* CRT scanlines */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 3px,
+                rgba(0, 0, 0, 0.04) 3px,
+                rgba(0, 0, 0, 0.04) 4px
+            );
+            pointer-events: none;
+            z-index: 100;
+        }
+
+
+        /* ── Login card ── */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            animation: fadeUpIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Rotating electric border */
+        .login-border-wrapper {
+            background:
+                linear-gradient(var(--void-surface), var(--void-surface)) padding-box,
+                conic-gradient(
+                    from var(--border-angle),
+                    #1A1A25 0deg,
+                    var(--thunder-gold) 60deg,
+                    var(--thunder-bright) 90deg,
+                    #1A1A25 140deg,
+                    #1A1A25 220deg,
+                    var(--thunder-gold) 280deg,
+                    #1A1A25 320deg,
+                    #1A1A25 360deg
+                ) border-box;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            animation: rotateBorder 5s linear infinite;
+            box-shadow:
+                0 0 40px rgba(255,215,0,0.08),
+                0 0 80px rgba(255,215,0,0.04),
+                inset 0 0 60px rgba(255,215,0,0.02);
+        }
+
+        @keyframes rotateBorder {
+            to { --border-angle: 360deg; }
+        }
+
+        .login-card {
+            background: var(--void-surface);
+            border-radius: 12px;
+            padding: 52px 44px 44px;
+            width: 400px;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo-bolt {
+            display: block;
+            font-size: 72px;
+            line-height: 1;
+            margin-bottom: 8px;
+            animation: logoPulse 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px var(--thunder-gold));
+        }
+
+        @keyframes logoPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px var(--thunder-gold)) drop-shadow(0 0 20px rgba(255,215,0,0.35));
+            }
+            50% {
+                filter: drop-shadow(0 0 18px var(--thunder-gold)) drop-shadow(0 0 40px rgba(255,215,0,0.55)) drop-shadow(0 0 70px rgba(255,215,0,0.15));
+            }
+        }
+
+        .logo-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--thunder-gold);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5), 0 0 40px rgba(255,215,0,0.15);
+            margin-bottom: 6px;
+        }
+
+        .logo-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--lightning-muted);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 36px;
+        }
+
+        /* Lightning separator */
+        .thunder-sep {
+            display: block;
+            margin: 0 auto 32px;
+            width: 220px;
+            height: 20px;
+        }
+
+        /* Alert */
+        .alert-thunder {
+            background: rgba(239,68,68,0.07);
+            border: 1px solid rgba(239,68,68,0.25);
+            border-radius: 6px;
+            color: #f87171;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 24px;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Fields */
+        .field-group { margin-bottom: 20px; text-align: left; }
+
+        .field-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--lightning-silver);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .field-input {
+            width: 100%;
+            background: var(--void-raised);
+            border: 1px solid var(--void-border);
+            border-radius: 6px;
+            color: var(--lightning-white);
+            padding: 12px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            height: 44px;
+        }
+
+        .field-input::placeholder { color: #2a2a3a; }
+
+        .field-input:focus {
+            border-color: var(--thunder-gold);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.07), 0 0 16px rgba(255,215,0,0.12);
+        }
+
+        /* Submit */
+        .btn-thunder {
+            width: 100%;
+            padding: 14px;
+            background: var(--thunder-gold);
+            color: #050505;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.2s, box-shadow 0.3s, transform 0.1s;
+            box-shadow: 0 0 16px rgba(255,215,0,0.25), 0 0 32px rgba(255,215,0,0.08);
+            margin-top: 10px;
+        }
+
+        .btn-thunder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -65%;
+            width: 35%;
+            height: 200%;
+            background: rgba(255,255,255,0.18);
+            transform: skewX(-20deg);
+            transition: left 0.5s ease;
+        }
+
+        .btn-thunder:hover {
+            background: var(--thunder-bright);
+            box-shadow: 0 0 20px rgba(255,215,0,0.5), 0 0 40px rgba(255,215,0,0.2), 0 0 80px rgba(255,215,0,0.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-thunder:hover::before { left: 120%; }
+
+        .btn-thunder:active { transform: scale(0.97); box-shadow: 0 0 8px rgba(255,215,0,0.3); }
+
+        /* Animations */
+        @keyframes fadeUpIn {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login form -->
+    <div class="login-container">
+        <div class="login-border-wrapper">
+            <div class="login-card">
+                <span class="logo-bolt" aria-hidden="true">⚡</span>
+                <div class="logo-title">THUNDER</div>
+                <div class="logo-subtitle">License Manager</div>
+
+                <svg class="thunder-sep" viewBox="0 0 220 20" aria-hidden="true">
+                    <polyline points="0,10 80,10 92,3 100,17 108,3 116,17 128,10 220,10"
+                        stroke="rgba(255,215,0,0.35)" stroke-width="1.5" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert-thunder">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" autocomplete="on">
+                    <div class="field-group">
+                        <label class="field-label" for="username">Login</label>
+                        <input id="username" type="text" name="username" class="field-input"
+                            placeholder="Wpisz login" required autocomplete="username">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="password">Hasło</label>
+                        <input id="password" type="password" name="password" class="field-input"
+                            placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn-thunder">⚡&nbsp; Zaloguj</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

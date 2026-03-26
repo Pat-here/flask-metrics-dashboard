@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <title>Snapx — Licencja {{ lic.license_key[:8] }}…</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --void-black:   #050505;
+            --void-surface: #0A0A0F;
+            --void-raised:  #12121A;
+            --void-border:  #1A1A25;
+            --thunder-gold:  #FFD700;
+            --thunder-bright:#FFE033;
+            --lightning-white:  #F5F5F0;
+            --lightning-silver: #A0A0B0;
+            --lightning-muted:  #606070;
+            --color-success: #22C55E;
+            --color-danger:  #EF4444;
+            --color-warning: #FF9900;
+            --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--void-black);
+            color: var(--lightning-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            padding: 0;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,215,0,0.03) 0%, transparent 60%);
+            pointer-events: none; z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed; inset: 0;
+            background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(0,0,0,0.03) 3px, rgba(0,0,0,0.03) 4px);
+            pointer-events: none; z-index: 0;
+        }
+
+        .page-wrapper {
+            position: relative; z-index: 1;
+            max-width: 1300px; margin: 0 auto;
+            padding: 24px 28px 48px;
+        }
+
+        /* Header */
+        .site-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 20px; margin-bottom: 28px;
+            border-bottom: 1px solid var(--void-border); position: relative;
+        }
+        .site-header::after {
+            content: ''; position: absolute; bottom: -1px; left: 0;
+            width: 160px; height: 1px;
+            background: linear-gradient(90deg, var(--thunder-gold) 0%, transparent 100%);
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-bolt {
+            font-size: 26px;
+            filter: drop-shadow(0 0 8px var(--thunder-gold));
+            animation: boltPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes boltPulse {
+            0%,100% { filter: drop-shadow(0 0 6px var(--thunder-gold)); }
+            50% { filter: drop-shadow(0 0 14px var(--thunder-gold)) drop-shadow(0 0 28px rgba(255,215,0,0.4)); }
+        }
+        .brand-name {
+            font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700;
+            color: var(--thunder-gold); text-transform: uppercase; letter-spacing: 4px;
+            text-shadow: 0 0 14px rgba(255,215,0,0.35); line-height: 1;
+        }
+        .brand-sub {
+            font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 500;
+            color: var(--lightning-muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 2px;
+        }
+
+        .header-actions { display: flex; gap: 8px; }
+        .btn-ghost {
+            background: transparent; border: 1px solid var(--void-border);
+            border-radius: var(--radius-md); color: var(--lightning-silver);
+            padding: 6px 14px; font-family: 'Rajdhani', sans-serif; font-size: 12px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+            cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+            transition: all 0.2s;
+        }
+        .btn-ghost:hover { border-color: var(--thunder-gold); color: var(--thunder-gold); background: rgba(255,215,0,0.04); text-decoration: none; }
+
+        /* Flash */
+        .flash-msg { padding: 10px 16px; border-radius: var(--radius-md); margin-bottom: 12px; font-size: 13px; border-left: 3px solid; animation: fadeUpIn 0.3s ease-out; }
+        .flash-success { background: rgba(34,197,94,0.07); border-color: var(--color-success); color: #4ade80; }
+        .flash-danger  { background: rgba(239,68,68,0.07); border-color: var(--color-danger);  color: #f87171; }
+        .flash-warning { background: rgba(255,153,0,0.07); border-color: var(--color-warning); color: #fb923c; }
+        .flash-info    { background: rgba(59,130,246,0.07); border-color: #3B82F6;             color: #60a5fa; }
+
+        /* Cards */
+        .t-card {
+            background: var(--void-surface);
+            border: 1px solid var(--void-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 8px rgba(255,215,0,0.04), inset 0 1px 0 rgba(255,255,255,0.02);
+            animation: fadeUpIn 0.4s ease-out both;
+        }
+        .t-card:nth-child(2) { animation-delay: 0.05s; }
+        .t-card:nth-child(3) { animation-delay: 0.10s; }
+
+        .section-head {
+            font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700;
+            color: var(--thunder-gold); text-transform: uppercase; letter-spacing: 3px;
+            display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+        }
+        .section-head-sep {
+            height: 1px;
+            background: linear-gradient(90deg, var(--thunder-gold) 0%, rgba(255,215,0,0.1) 40%, transparent 100%);
+            margin-bottom: 20px; margin-top: 6px;
+        }
+
+        /* Info rows */
+        .info-row {
+            display: flex; align-items: flex-start;
+            padding: 10px 0; border-bottom: 1px solid var(--void-border);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label {
+            font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600;
+            color: var(--lightning-muted); text-transform: uppercase; letter-spacing: 2px;
+            min-width: 180px; padding-top: 1px;
+        }
+        .info-value { color: var(--lightning-white); word-break: break-all; }
+
+        /* Badges */
+        .badge-t {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 9px; border-radius: var(--radius-sm);
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.8px; font-family: 'Rajdhani', sans-serif;
+        }
+        .badge-active  { background: rgba(34,197,94,0.1);  border: 1px solid rgba(34,197,94,0.25);  color: #4ade80; }
+        .badge-expired { background: rgba(255,153,0,0.1);  border: 1px solid rgba(255,153,0,0.25);  color: #fb923c; }
+        .badge-banned  { background: rgba(239,68,68,0.1);  border: 1px solid rgba(239,68,68,0.25);  color: #f87171; }
+        .badge-active::before {
+            content: ''; display: inline-block; width: 5px; height: 5px;
+            border-radius: 50%; background: #4ade80;
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 3px rgba(74,222,128,0); }
+        }
+
+        /* Monospace */
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+        .key-pill {
+            display: inline-block; background: var(--void-raised);
+            border-radius: var(--radius-sm); padding: 3px 8px;
+        }
+
+        /* Copy btn */
+        .copy-btn {
+            background: transparent; border: none;
+            color: var(--lightning-muted); cursor: pointer; padding: 2px 4px;
+            font-size: 14px; transition: color 0.2s;
+        }
+        .copy-btn:hover { color: var(--thunder-gold); }
+
+        /* Forms */
+        .form-label-t {
+            font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600;
+            color: var(--lightning-silver); text-transform: uppercase; letter-spacing: 2px;
+            display: block; margin-bottom: 6px;
+        }
+        .form-control-t, .form-select-t {
+            background: var(--void-raised); border: 1px solid var(--void-border);
+            border-radius: var(--radius-md); color: var(--lightning-white);
+            padding: 9px 12px; font-family: 'Inter', sans-serif; font-size: 13px;
+            width: 100%; outline: none; transition: border-color 0.25s, box-shadow 0.25s;
+            height: 40px;
+        }
+        .form-control-t::placeholder { color: var(--lightning-muted); }
+        .form-select-t option { background: var(--void-raised); }
+        .form-control-t:focus, .form-select-t:focus {
+            border-color: var(--thunder-gold);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.07), 0 0 12px rgba(255,215,0,0.08);
+        }
+        input[type="datetime-local"].form-control-t { height: 40px; }
+
+        /* Buttons */
+        .btn-thunder-primary {
+            background: var(--thunder-gold); color: #050505; border: none;
+            border-radius: var(--radius-md); font-family: 'Rajdhani', sans-serif;
+            font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+            padding: 10px 20px; cursor: pointer; position: relative; overflow: hidden;
+            transition: background 0.2s, box-shadow 0.3s, transform 0.1s;
+            box-shadow: 0 0 12px rgba(255,215,0,0.2), 0 0 24px rgba(255,215,0,0.06);
+            width: 100%; display: block; text-align: center;
+        }
+        .btn-thunder-primary::before {
+            content: ''; position: absolute; top: -50%; left: -65%;
+            width: 35%; height: 200%; background: rgba(255,255,255,0.18);
+            transform: skewX(-20deg); transition: left 0.4s ease;
+        }
+        .btn-thunder-primary:hover {
+            background: var(--thunder-bright);
+            box-shadow: 0 0 16px rgba(255,215,0,0.4), 0 0 32px rgba(255,215,0,0.12);
+            transform: translateY(-1px);
+        }
+        .btn-thunder-primary:hover::before { left: 120%; }
+        .btn-thunder-primary:active { transform: scale(0.97); }
+
+        .btn-t {
+            background: transparent; border: 1px solid; border-radius: var(--radius-sm);
+            font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+            padding: 5px 12px; cursor: pointer; transition: all 0.2s;
+            letter-spacing: 0.5px; white-space: nowrap; display: inline-flex; align-items: center;
+        }
+        .btn-t:hover { transform: scale(1.04); }
+        .btn-t-reset  { color: #22d3ee; border-color: #22d3ee; }
+        .btn-t-reset:hover  { background: rgba(34,211,238,0.08); }
+        .btn-t-ban    { color: var(--thunder-gold); border-color: var(--thunder-gold); }
+        .btn-t-ban:hover    { background: rgba(255,215,0,0.08); color: var(--thunder-gold); }
+        .btn-t-delete { color: var(--color-danger); border-color: var(--color-danger); font-size: 13px; font-weight: 700; }
+        .btn-t-delete:hover { background: rgba(239,68,68,0.08); color: var(--color-danger); }
+
+        /* Table */
+        .t-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .t-table th {
+            font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700;
+            color: var(--thunder-gold); text-transform: uppercase; letter-spacing: 3px;
+            padding: 10px 14px; text-align: left; background: var(--void-raised);
+            border-bottom: 1px solid rgba(255,215,0,0.2); white-space: nowrap;
+        }
+        .t-table td {
+            padding: 10px 14px; border-bottom: 1px solid var(--void-border);
+            vertical-align: middle; color: var(--lightning-white); font-size: 12px;
+        }
+        .t-table tr:last-child td { border-bottom: none; }
+        .t-table tr:hover td { background: rgba(255,215,0,0.02); }
+
+        /* Log severity */
+        .log-critical { box-shadow: inset 3px 0 0 var(--color-danger); background: rgba(239,68,68,0.04); }
+        .log-warning  { box-shadow: inset 3px 0 0 var(--color-warning); }
+
+        .empty-state { color: var(--lightning-muted); font-style: italic; text-align: center; padding: 20px; font-size: 12px; }
+
+        @keyframes fadeUpIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--void-black); }
+        ::-webkit-scrollbar-thumb { background: var(--void-border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,215,0,0.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <!-- Header -->
+        <header class="site-header">
+            <div class="brand">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <div>
+                    <div class="brand-name">SNAPX — Szczegóły licencji</div>
+                    <div class="brand-sub">License Manager</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="/" class="btn-ghost">← Dashboard</a>
+                <a href="/stats" class="btn-ghost">📊 Statystyki</a>
+                <a href="/logout" class="btn-ghost">⬡ Wyloguj</a>
+            </div>
+        </header>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="flash-msg flash-{{ 'danger' if category in ('error','danger') else 'success' if category == 'success' else 'warning' if category == 'warning' else 'info' }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="row g-4">
+            <!-- License info -->
+            <div class="col-lg-6">
+                <div class="t-card">
+                    <div class="section-head">⚡ Dane licencji</div>
+                    <div class="section-head-sep"></div>
+
+                    <div class="info-row">
+                        <span class="info-label">Klucz</span>
+                        <span class="info-value">
+                            <span class="mono key-pill">{{ lic.license_key }}</span>
+                            <button class="copy-btn copy-key ms-1" data-key="{{ lic.license_key }}" title="Kopiuj">📋</button>
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Status</span>
+                        <span class="info-value">
+                            {% if lic.status == 'banned' %}
+                                <span class="badge-t badge-banned">BANNED</span>
+                            {% elif lic.is_expired or lic.status == 'expired' %}
+                                <span class="badge-t badge-expired">WYGASŁA</span>
+                            {% else %}
+                                <span class="badge-t badge-active">AKTYWNA</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Notatka</span>
+                        <span class="info-value">{{ lic.note or '—' }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Telegram</span>
+                        <span class="info-value" style="color: var(--lightning-silver);">
+                            {% if lic.telegram_username %}@{{ (lic.telegram_username or '') | replace('@','') }}{% else %}—{% endif %}
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Wygasa</span>
+                        <span class="info-value">
+                            {% if lic.expires_at %}{{ lic.expires_at[:19] }}{% else %}<span style="color:var(--lightning-muted)">♾ LIFETIME</span>{% endif %}
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Utworzona</span>
+                        <span class="info-value mono" style="font-size:12px; color:var(--lightning-silver);">{{ (lic.created_at or '—')[:19] }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ostatni heartbeat</span>
+                        <span class="info-value mono" style="font-size:12px; color:var(--lightning-silver);">{{ (lic.last_seen or '—')[:19] if lic.last_seen else '—' }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Wersja aplikacji</span>
+                        <span class="info-value" style="color:var(--lightning-silver);">{{ lic.last_app_version or '—' }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">HWID (legacy)</span>
+                        <span class="info-value mono" style="font-size:11px; color:var(--lightning-muted);">{{ lic.hwid or '—' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit form -->
+            <div class="col-lg-6">
+                <div class="t-card">
+                    <div class="section-head">✎ Edytuj licencję</div>
+                    <div class="section-head-sep"></div>
+
+                    <form action="{{ url_for('license_update', license_id=lic.id) }}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label-t">Notatka</label>
+                            <input type="text" name="note" class="form-control-t" value="{{ lic.note or '' }}" placeholder="Dla kogo?">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-t">Telegram</label>
+                            <input type="text" name="telegram_username" class="form-control-t" value="{{ lic.telegram_username or '' }}" placeholder="@username">
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label-t">Status</label>
+                                <select name="status" class="form-select-t">
+                                    <option value="active"  {{ 'selected' if (lic.status or 'active') == 'active'  else '' }}>active</option>
+                                    <option value="banned"  {{ 'selected' if lic.status == 'banned'  else '' }}>banned</option>
+                                    <option value="expired" {{ 'selected' if lic.status == 'expired' else '' }}>expired</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label-t">Przedłuż o (dni)</label>
+                                <select name="extend_days" class="form-select-t">
+                                    <option value="0" selected>Nie przedłużaj</option>
+                                    <option value="1">+1 dzień</option>
+                                    <option value="7">+7 dni</option>
+                                    <option value="30">+30 dni</option>
+                                    <option value="90">+90 dni</option>
+                                    <option value="365">+1 rok</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label-t">Ustaw datę wygaśnięcia</label>
+                            <input type="datetime-local" name="expires_at" class="form-control-t"
+                                value="{{ (lic.expires_at or '')[:19].replace(' ', 'T')[:16] if lic.expires_at else '' }}">
+                        </div>
+                        <button type="submit" class="btn-thunder-primary">⚡ Zapisz zmiany</button>
+                    </form>
+
+                    <hr style="border-color: var(--void-border); margin: 24px 0;">
+
+                    <div class="form-label-t mb-3" style="color: var(--lightning-muted);">Akcje szybkie</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% set redirect_url = url_for('license_detail', license_id=lic.id) %}
+                        {% if lic.hwid %}
+                        <form action="/action/reset_hwid/{{ lic.id }}" method="POST" class="d-inline">
+                            <input type="hidden" name="redirect" value="{{ redirect_url }}">
+                            <button class="btn-t btn-t-reset">♻ HWID</button>
+                        </form>
+                        {% endif %}
+                        <form action="/action/reset_devices/{{ lic.id }}" method="POST" class="d-inline">
+                            <input type="hidden" name="redirect" value="{{ redirect_url }}">
+                            <button class="btn-t btn-t-reset" onclick="return confirm('Zresetować urządzenia i sesje?')">♻ URZĄDZENIA</button>
+                        </form>
+                        {% if lic.status == 'banned' %}
+                        <form action="/action/unban/{{ lic.id }}" method="POST" class="d-inline">
+                            <input type="hidden" name="redirect" value="{{ redirect_url }}">
+                            <button class="btn-t btn-t-ban">UNBAN</button>
+                        </form>
+                        {% else %}
+                        <form action="/action/ban/{{ lic.id }}" method="POST" class="d-inline">
+                            <input type="hidden" name="redirect" value="{{ redirect_url }}">
+                            <button class="btn-t btn-t-ban" onclick="return confirm('Zbanować licencję?')">BAN</button>
+                        </form>
+                        {% endif %}
+                        <form action="/action/delete/{{ lic.id }}" method="POST" class="d-inline" onsubmit="return confirm('Na pewno usunąć licencję?');">
+                            <button class="btn-t btn-t-delete">✕ USUŃ</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Devices -->
+        <div class="t-card">
+            <div class="section-head">⬡ Urządzenia ({{ devices | length }})</div>
+            <div class="section-head-sep"></div>
+            <div class="table-responsive">
+                <table class="t-table">
+                    <thead>
+                        <tr>
+                            <th>HWID</th>
+                            <th>Status</th>
+                            <th>Pierwsze seen</th>
+                            <th>Ostatnie seen</th>
+                            <th>Wersja</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in devices %}
+                        <tr>
+                            <td class="mono" style="font-size:11px;">{{ d.hwid }}</td>
+                            <td>
+                                <span style="font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+                                    color: {{ '#4ade80' if d.status != 'banned' else '#f87171' }};">
+                                    {{ d.status }}
+                                </span>
+                            </td>
+                            <td class="mono" style="font-size:11px; color:var(--lightning-muted);">{{ (d.first_seen or '—')[:19] }}</td>
+                            <td class="mono" style="font-size:11px; color:var(--lightning-muted);">{{ (d.last_seen or '—')[:19] }}</td>
+                            <td style="color:var(--lightning-silver);">{{ d.app_version or '—' }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% if not devices %}
+                        <tr><td colspan="5" class="empty-state">Brak urządzeń (lub tryb legacy HWID)</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Sessions -->
+            <div class="col-lg-6">
+                <div class="t-card">
+                    <div class="section-head">● Sesje ({{ sessions | length }})</div>
+                    <div class="section-head-sep"></div>
+                    <table class="t-table">
+                        <thead>
+                            <tr><th>ID sesji</th><th>Status</th><th>Ostatnie seen</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for s in sessions %}
+                            <tr>
+                                <td class="mono" style="font-size:11px; color:var(--lightning-muted);">{{ s.id[:8] }}…</td>
+                                <td style="font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--lightning-silver);">{{ s.status }}</td>
+                                <td class="mono" style="font-size:11px; color:var(--lightning-muted);">{{ (s.last_seen or '—')[:19] }}</td>
+                            </tr>
+                            {% endfor %}
+                            {% if not sessions %}
+                            <tr><td colspan="3" class="empty-state">Brak sesji</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Logs -->
+            <div class="col-lg-6">
+                <div class="t-card">
+                    <div class="section-head">⚠ Ostatnie logi ({{ logs | length }})</div>
+                    <div class="section-head-sep"></div>
+                    <table class="t-table">
+                        <thead>
+                            <tr><th>Czas</th><th>Severity</th><th>Wiadomość</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for log in logs %}
+                            <tr class="log-{{ log.severity }}">
+                                <td class="mono" style="font-size:10px; color:var(--lightning-muted); white-space:nowrap;">{{ (log.created_at or '')[:19] }}</td>
+                                <td style="font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; white-space:nowrap;
+                                    color: {{ '#f87171' if log.severity == 'critical' else '#fb923c' if log.severity == 'warning' else 'var(--lightning-muted)' }};">{{ log.severity }}</td>
+                                <td style="font-size:12px;">
+                                    {{ log.message }}
+                                    {% if log.hwid_attempt %}
+                                    <br><span class="mono" style="font-size:10px; color:var(--lightning-muted);">HWID: {{ log.hwid_attempt }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% if not logs %}
+                            <tr><td colspan="3" class="empty-state">Brak logów</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /page-wrapper -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+document.querySelectorAll('.copy-key').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        var key = this.dataset.key;
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(key).then(function() {
+                var t = btn.textContent;
+                btn.textContent = '✓';
+                setTimeout(function() { btn.textContent = t; }, 800);
+            });
+        }
+    });
+});
+    </script>
+</body>
+</html>

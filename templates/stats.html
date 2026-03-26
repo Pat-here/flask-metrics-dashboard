@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <title>Snapx — Statystyki</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --void-black:   #050505;
+            --void-surface: #0A0A0F;
+            --void-raised:  #12121A;
+            --void-border:  #1A1A25;
+            --thunder-gold:  #FFD700;
+            --thunder-bright:#FFE033;
+            --lightning-white:  #F5F5F0;
+            --lightning-silver: #A0A0B0;
+            --lightning-muted:  #606070;
+            --color-success: #22C55E;
+            --color-danger:  #EF4444;
+            --color-warning: #FF9900;
+            --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--void-black);
+            color: var(--lightning-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,215,0,0.03) 0%, transparent 60%);
+            pointer-events: none; z-index: 0;
+        }
+        body::after {
+            content: ''; position: fixed; inset: 0;
+            background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(0,0,0,0.03) 3px, rgba(0,0,0,0.03) 4px);
+            pointer-events: none; z-index: 0;
+        }
+
+        .page-wrapper { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 24px 28px 48px; }
+
+        /* Header */
+        .site-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 20px; margin-bottom: 32px;
+            border-bottom: 1px solid var(--void-border); position: relative;
+        }
+        .site-header::after {
+            content: ''; position: absolute; bottom: -1px; left: 0;
+            width: 160px; height: 1px;
+            background: linear-gradient(90deg, var(--thunder-gold) 0%, transparent 100%);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-bolt {
+            font-size: 26px;
+            filter: drop-shadow(0 0 8px var(--thunder-gold));
+            animation: boltPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes boltPulse {
+            0%,100% { filter: drop-shadow(0 0 6px var(--thunder-gold)); }
+            50% { filter: drop-shadow(0 0 14px var(--thunder-gold)) drop-shadow(0 0 28px rgba(255,215,0,0.4)); }
+        }
+        .brand-name {
+            font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700;
+            color: var(--thunder-gold); text-transform: uppercase; letter-spacing: 4px;
+            text-shadow: 0 0 14px rgba(255,215,0,0.35); line-height: 1;
+        }
+        .brand-sub { font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 500; color: var(--lightning-muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 2px; }
+
+        .header-actions { display: flex; gap: 8px; }
+        .btn-ghost {
+            background: transparent; border: 1px solid var(--void-border); border-radius: var(--radius-md);
+            color: var(--lightning-silver); padding: 6px 14px; font-family: 'Rajdhani', sans-serif;
+            font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+            cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; transition: all 0.2s;
+        }
+        .btn-ghost:hover { border-color: var(--thunder-gold); color: var(--thunder-gold); background: rgba(255,215,0,0.04); text-decoration: none; }
+
+        /* Big stat boxes */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: var(--void-surface);
+            border: 1px solid var(--void-border);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            position: relative; overflow: hidden;
+            animation: fadeUpIn 0.5s ease-out both;
+            box-shadow: 0 0 8px rgba(255,215,0,0.04), inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+        .kpi-card:nth-child(1) { animation-delay: 0.05s; }
+        .kpi-card:nth-child(2) { animation-delay: 0.10s; }
+        .kpi-card:nth-child(3) { animation-delay: 0.15s; }
+        .kpi-card:nth-child(4) { animation-delay: 0.20s; }
+        .kpi-card:nth-child(5) { animation-delay: 0.25s; }
+        .kpi-card:nth-child(6) { animation-delay: 0.30s; }
+        .kpi-card:nth-child(7) { animation-delay: 0.35s; }
+        .kpi-card:nth-child(8) { animation-delay: 0.40s; }
+
+        .kpi-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--thunder-gold), transparent);
+            opacity: 0.5;
+        }
+        .kpi-card:hover {
+            border-color: rgba(255,215,0,0.2);
+            box-shadow: 0 0 16px rgba(255,215,0,0.1), 0 0 32px rgba(255,215,0,0.04);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        .kpi-label {
+            font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700;
+            color: var(--lightning-muted); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px;
+        }
+        .kpi-value {
+            font-family: 'Rajdhani', sans-serif; font-size: 44px; font-weight: 700; line-height: 1;
+            color: var(--thunder-gold); text-shadow: 0 0 12px rgba(255,215,0,0.3);
+        }
+        .kpi-value.green  { color: var(--color-success); text-shadow: 0 0 12px rgba(34,197,94,0.3); }
+        .kpi-value.red    { color: var(--color-danger);  text-shadow: 0 0 12px rgba(239,68,68,0.3); }
+        .kpi-value.orange { color: var(--color-warning); text-shadow: 0 0 12px rgba(255,153,0,0.3); }
+        .kpi-value.blue   { color: #3B82F6;              text-shadow: 0 0 12px rgba(59,130,246,0.3); }
+
+        /* Cards */
+        .t-card {
+            background: var(--void-surface);
+            border: 1px solid var(--void-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+            animation: fadeUpIn 0.5s ease-out both;
+        }
+        .t-card:nth-child(1) { animation-delay: 0.45s; }
+        .t-card:nth-child(2) { animation-delay: 0.50s; }
+
+        .section-head {
+            font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700;
+            color: var(--thunder-gold); text-transform: uppercase; letter-spacing: 3px;
+            margin-bottom: 4px;
+        }
+        .section-head-sep {
+            height: 1px;
+            background: linear-gradient(90deg, var(--thunder-gold) 0%, rgba(255,215,0,0.1) 40%, transparent 100%);
+            margin-bottom: 20px; margin-top: 6px;
+        }
+
+        /* Table */
+        .t-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .t-table th {
+            font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700;
+            color: var(--thunder-gold); text-transform: uppercase; letter-spacing: 3px;
+            padding: 10px 14px; text-align: left; background: var(--void-raised);
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+        }
+        .t-table td {
+            padding: 10px 14px; border-bottom: 1px solid var(--void-border);
+            vertical-align: middle; color: var(--lightning-white); font-size: 12px;
+        }
+        .t-table tr:last-child td { border-bottom: none; }
+        .t-table tr:hover td { background: rgba(255,215,0,0.02); }
+
+        .empty-state { color: var(--lightning-muted); font-style: italic; text-align: center; padding: 20px; font-size: 12px; }
+
+        @keyframes fadeUpIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--void-black); }
+        ::-webkit-scrollbar-thumb { background: var(--void-border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,215,0,0.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <header class="site-header">
+            <div class="brand">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <div>
+                    <div class="brand-name">SNAPX — Statystyki</div>
+                    <div class="brand-sub">License Manager</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="/" class="btn-ghost">← Dashboard</a>
+                <a href="/logout" class="btn-ghost">⬡ Wyloguj</a>
+            </div>
+        </header>
+
+        <!-- KPI grid -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Wszystkie licencje</div>
+                <div class="kpi-value" id="kpi-total">{{ stats.total_licenses }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Aktywne</div>
+                <div class="kpi-value green" id="kpi-active">{{ stats.by_status.get('active', 0) }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Wygasłe</div>
+                <div class="kpi-value orange" id="kpi-expired">{{ stats.by_status.get('expired', 0) }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Zbanowane</div>
+                <div class="kpi-value red" id="kpi-banned">{{ stats.by_status.get('banned', 0) }}</div>
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Nowe (7 dni)</div>
+                <div class="kpi-value blue">{{ stats.created_7d }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Nowe (30 dni)</div>
+                <div class="kpi-value blue">{{ stats.created_30d }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Urządzenia</div>
+                <div class="kpi-value">{{ stats.total_devices }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Aktywne sesje</div>
+                <div class="kpi-value green">{{ stats.active_sessions }}</div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Severity logs -->
+            <div class="col-md-6">
+                <div class="t-card">
+                    <div class="section-head">● Logi (severity)</div>
+                    <div class="section-head-sep"></div>
+                    <table class="t-table">
+                        <thead><tr><th>Severity</th><th>Liczba</th></tr></thead>
+                        <tbody>
+                            {% for sev, count in stats.by_severity.items() %}
+                            <tr>
+                                <td style="font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+                                    color: {{ '#f87171' if sev == 'critical' else '#fb923c' if sev == 'warning' else 'var(--lightning-muted)' }};">{{ sev }}</td>
+                                <td style="font-family:'JetBrains Mono',monospace; color:var(--lightning-silver);">{{ count }}</td>
+                            </tr>
+                            {% endfor %}
+                            {% if not stats.by_severity %}
+                            <tr><td colspan="2" class="empty-state">Brak logów</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Per day -->
+            <div class="col-md-6">
+                <div class="t-card">
+                    <div class="section-head">⚡ Licencje / dzień (14 dni)</div>
+                    <div class="section-head-sep"></div>
+                    <table class="t-table">
+                        <thead><tr><th>Data</th><th>Nowe licencje</th></tr></thead>
+                        <tbody>
+                            {% for date, count in stats.created_per_day.items() %}
+                            <tr>
+                                <td style="font-family:'JetBrains Mono',monospace; color:var(--lightning-muted); font-size:12px;">{{ date }}</td>
+                                <td>
+                                    <span style="font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:700; color:var(--thunder-gold);">{{ count }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% if not stats.created_per_day %}
+                            <tr><td colspan="2" class="empty-state">Brak danych</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+/* Animate KPI counters */
+(function() {
+    document.querySelectorAll('[id^="kpi-"]').forEach(function(el) {
+        var target = parseInt(el.textContent, 10);
+        if (isNaN(target) || target === 0) return;
+        var current = 0;
+        var step = Math.max(1, Math.floor(target / 25));
+        el.textContent = '0';
+        var interval = setInterval(function() {
+            current = Math.min(current + step, target);
+            el.textContent = current;
+            if (current >= target) clearInterval(interval);
+        }, 30);
+    });
+})();
+    </script>
+</body>
+</html>
