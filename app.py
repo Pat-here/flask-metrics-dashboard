@@ -336,12 +336,12 @@ def api_live_stats():
     one_hour_ago = (now - timedelta(hours=1)).isoformat()
 
     try:
-        online_licenses = db.table("licenses").select("id").gte("last_seen", one_hour_ago).execute().data or []
-        online_sessions = db.table("license_sessions").select("id").gte("last_seen", one_hour_ago).eq("status", "active").execute().data or []
+        online_licenses = db.table("licenses").select("license_key").gte("last_seen", one_hour_ago).execute().data or []
+        online_sessions = db.table("license_sessions").select("license_key").gte("last_seen", one_hour_ago).eq("status", "active").execute().data or []
 
         online_users = len(set(
-            [l.get("id") for l in online_licenses] +
-            [s.get("id") for s in online_sessions]
+            [l.get("license_key") for l in online_licenses] +
+            [s.get("license_key") for s in online_sessions]
         ))
 
         active_sessions = len(online_sessions)
